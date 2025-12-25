@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng ký</title>
+
+<style>
+body{margin:0;font-family:"Segoe UI",Arial;background:#f4f8ff;}
+header{background:#2196f3;color:white;padding:20px;}
+nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:600;}
+.container{max-width:600px;margin:40px auto;background:white;padding:30px;border-radius:20px;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    background:#ff9800;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+}
+footer{text-align:center;background:#e3f2fd;padding:15px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <h2>📘 Học Toán Thông Minh</h2>
+    <div>
+        <a href="index.html">Trang chủ</a>
+        <a href="courses.html">Khóa học</a>
+        <a href="register.html">Đăng ký</a>
+    </div>
+</nav>
+</header>
+
+<div class="container">
+<h1>📝 Đăng ký học</h1>
+
+<form onsubmit="alert('Đăng ký thành công! 📧');return false;">
+    <input type="text" placeholder="Tên học sinh" required>
+    <input type="number" placeholder="Tuổi" min="6" max="11" required>
+    <input type="email" placeholder="Email phụ huynh" required>
+    <button>Hoàn tất đăng ký</button>
+</form>
+
+<p style="font-size:14px;margin-top:10px">
+📌 Email xác nhận sẽ được gửi cho phụ huynh.
+</p>
+</div>
+
+<footer>
+© 2025 – Website Học Toán Tiểu Học
+</footer>
+
+</body>
+</html>

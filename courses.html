@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Khóa học Toán</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", Arial;
+    background:#f4f8ff;
+}
+header{
+    background:linear-gradient(90deg,#2196f3,#4cafed);
+    color:white;
+    padding:20px;
+}
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:600;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.course{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+}
+.course:hover{transform:scale(1.02);}
+.course img{
+    width:100%;
+    border-radius:12px;
+}
+.lesson{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-top:30px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+.lesson img{
+    width:100%;
+    max-width:420px;
+    display:block;
+    margin:auto;
+    border-radius:15px;
+}
+.question{
+    font-size:20px;
+    margin:20px 0;
+}
+.answers button{
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    background:#e3f2fd;
+    cursor:pointer;
+}
+.answers button:hover{background:#bbdefb;}
+footer{
+    text-align:center;
+    background:#e3f2fd;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+
+<script>
+let current = 0;
+let currentQuiz = [];
+
+const quizzes = {
+    congtru: [
+        {q:"5 + 3 = ?", a:[7,8,9], c:1},
+        {q:"10 − 6 = ?", a:[3,4,5], c:1},
+        {q:"7 + 2 = ?", a:[8,9,10], c:1}
+    ],
+    nhanchia: [
+        {q:"3 × 4 = ?", a:[7,12,14], c:1},
+        {q:"12 ÷ 3 = ?", a:[3,4,5], c:1}
+    ],
+    hinhhoc: [
+        {q:"Hình vuông có mấy cạnh?", a:[3,4,5], c:1},
+        {q:"Hình tròn có góc không?", a:["Có","Không"], c:1}
+    ],
+    sosanh: [
+        {q:"Số nào lớn hơn?", a:["5","8"], c:1},
+        {q:"Số nào bé hơn?", a:["2","6"], c:0}
+    ],
+    thoigian: [
+        {q:"1 giờ có bao nhiêu phút?", a:[30,60,90], c:1},
+        {q:"1 ngày có bao nhiêu giờ?", a:[12,24], c:1}
+    ]
+};
+
+function openLesson(id){
+    document.querySelectorAll('.lesson').forEach(l=>l.style.display="none");
+    document.getElementById("lesson").style.display="block";
+    currentQuiz = quizzes[id];
+    current = 0;
+    showQuestion();
+}
+
+function showQuestion(){
+    const q = currentQuiz[current];
+    document.getElementById("question").innerText = q.q;
+    const box = document.getElementById("answers");
+    box.innerHTML="";
+    q.a.forEach((x,i)=>{
+        const btn=document.createElement("button");
+        btn.innerText=x;
+        btn.onclick=()=>check(i);
+        box.appendChild(btn);
+    });
+}
+
+function check(i){
+    if(i === currentQuiz[current].c){
+        alert("🎉 Chính xác!");
+        current++;
+        if(current < currentQuiz.length){
+            showQuestion();
+        }else{
+            alert("🏆 Hoàn thành khóa học!");
+            document.getElementById("lesson").style.display="none";
+        }
+    }else{
+        alert("❌ Sai rồi, làm lại nhé!");
+    }
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<nav>
+    <h2>📘 Học Toán Thông Minh</h2>
+    <div>
+        <a href="index.html">Trang chủ</a>
+        <a href="courses.html">Khóa học</a>
+        <a href="register.html">Đăng ký</a>
+    </div>
+</nav>
+</header>
+
+<div class="container">
+<h1>📚 Danh sách khóa học</h1>
+
+<div class="course-grid">
+
+<div class="course" onclick="openLesson('congtru')">
+    <img src="https://betuduy.vn/wp-content/uploads/2020/11/BTDTL05-Be-hoc-phep-cong-tru-co-ban-1.png">
+    <h3>➕ Cộng – ➖ Trừ</h3>
+</div>
+
+<div class="course" onclick="openLesson('nhanchia')">
+    <img src="https://cdn3.olm.vn/upload/img_teacher/0103/img_teacher_2024-01-03_6594dd87c092b.jpg">
+    <h3>✖ Nhân – ➗ Chia</h3>
+</div>
+
+<div class="course" onclick="openLesson('hinhhoc')">
+    <img src="https://static.wikia.nocookie.net/mon-hoc/images/1/1c/Ph%C3%A9p_d%E1%BB%9Di_h%C3%ACnh.png/revision/latest?cb=20170816142456&path-prefix=vi">
+    <h3>📐 Hình học</h3>
+</div>
+
+<div class="course" onclick="openLesson('sosanh')">
+    <img src="https://upo.edu.vn/wp-content/uploads/co-nen-cho-tre-hoc-toan-tu-duy-khong-14.png">
+    <h3>🔢 So sánh số</h3>
+</div>
+
+<div class="course" onclick="openLesson('thoigian')">
+    <img src="https://www.sieuthianhduong.com/images/product/product_1711329182_theme_gallery_5.jpg">
+    <h3>⏰ Thời gian</h3>
+</div>
+
+</div>
+
+<div id="lesson" class="lesson">
+    <img src="https://agreatdream.com/wp-content/uploads/2012/04/question-mark.jpg">
+    <div id="question" class="question"></div>
+    <div id="answers" class="answers"></div>
+</div>
+
+</div>
+
+<footer>
+© 2025 – Website Học Toán Tiểu Học
+</footer>
+
+</body>
+</html>
